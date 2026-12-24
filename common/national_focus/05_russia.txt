@@ -12173,7 +12173,7 @@ focus_tree = {
 		id = SOV_zyuganov
 		icon = gennady_zyuganov
 
-		x = -52
+		x = -60
 		y = 1
 		relative_position_id = SOV_reign_of_yeltsin
 
@@ -12916,9 +12916,9 @@ focus_tree = {
 		id = SOV_mobilize_the_masses
 		icon = military_control
 
-		x = 0
+		x = -1
 		y = 3
-		relative_position_id = SOV_honor_gorbachevs_legacy
+		relative_position_id = SOV_a_new_constitution
 
 		cost = 3
 
