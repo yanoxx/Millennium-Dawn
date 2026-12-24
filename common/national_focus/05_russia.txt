@@ -12713,7 +12713,7 @@ focus_tree = {
 				limit = { has_idea = oligarchs }
 				swap_ideas = {
 					remove_idea = oligarchs
-					add_idea = the_military
+					add_idea = communist_cadres
 				}
 			}
 		}
@@ -12765,6 +12765,175 @@ focus_tree = {
 			modifier = { factor = 0 SOV_ai_not_communist_revival_path = yes }
 		}
 	}
+	
+    focus = {
+		id = SOV_no_opium_for_people
+		icon = blr_marks_school
+		x = 0
+		y = 1
+		cost = 10
+		relative_position_id = SOV_restalinisation
+		ai_will_do = { factor = 15 }
+                prerequisite = { focus = SOV_restalinisation }
+		search_filters = {
+			FOCUS_FILTER_POLITICAL
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus SOV_no_opium_for_people"
+                        add_political_power = 100
+                        if = {
+				limit = {
+					has_idea = orthodox_christian
+				}
+				swap_ideas = {
+					remove_idea = orthodox_christian
+					add_idea = ARM_state_ateism
+				}
+			}
+			if = {
+				limit = {
+					has_idea = pluralist
+				}
+				swap_ideas = {
+					remove_idea = pluralist
+					add_idea = ARM_state_ateism
+				}
+			}
+			add_stability = -0.1
+			if = {
+				limit = {
+					has_idea = The_Clergy
+				}
+				swap_ideas = {
+					remove_idea = The_Clergy
+					add_idea = intelligence_community
+				}
+			}
+                        add_popularity = {
+				ideology = communism
+				popularity = 0.1
+			
+		        }
+		}
+	} 
+	
+        focus = {
+		id = SOV_code_of_communism
+		icon = Russian_civil_war
+		cost = 10
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		prerequisite = {
+			focus = SOV_no_opium_for_people
+		}
+		x = 0
+		y = 1
+                relative_position_id = SOV_no_opium_for_people
+		ai_will_do = {
+			base = 1
+			modifier = {
+				has_global_flag = ARM_COMMIES_PATH
+				add = 50
+			}
+		}
+		available = {
+			OR = {
+				emerging_communist_state_are_in_power = yes
+				neutrality_neutral_communism_are_in_power = yes
+			}
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus SOV_code_of_communism"
+			swap_ideas = {
+				remove_idea = ARM_state_ateism
+				add_idea = ARM_kom_code
+			}
+		
+			set_temp_Variable = { temp_opinion = 10 }
+			change_communist_cadres_opinion = yes 
+			}
+		}
+		
+	    focus = {
+		id = SOV_kgb_back
+		icon = ukr_kgb_bad
+		x = 0
+		y = 1
+		relative_position_id = SOV_zyuganov_constitution
+		cost = 2
+		available = {
+			OR = {
+				emerging_communist_state_are_in_power = yes
+				neutrality_neutral_communism_are_in_power = yes
+			}
+		}
+		prerequisite = { focus = SOV_zyuganov_constitution }
+		search_filters = { FOCUS_FILTER_RUSSIA_CPRF }
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus SOV_kgb_back"
+                        add_political_power = 200
+			add_to_variable = { party_pop_array^4 = 0.05 }
+			recalculate_party = yes
+                        add_stability = 0.10
+			decrease_corruption = yes
+                        increase_centralization = yes
+			increase_policing_budget = yes
+			add_power_balance_value = {
+				id = SOV_west_east_bop
+				value = 0.20
+				tooltip_side = SOV_west_east_bop_right_side
+			}
+                        if = { limit = { has_dlc = "La Resistance" }
+				if = { limit = { has_intelligence_agency = no }
+					create_intelligence_agency = {
+						name = "Komitet Gossoudarstvennoï Bezopasnosti (KGB)"
+						icon = GFX_intelligence_agency_logo_kgb
+					}
+				add_ideas = idea_focus_expanded_secret_services_lar
+			}
+			else = {
+				add_ideas = idea_focus_expanded_secret_services
+			}
+				}
+			}
+			hidden_effect = {
+				if = {
+					limit = { SOV = { is_ai = yes } }
+					add_to_variable = { party_pop_array^4 = 0.75 }
+					recalculate_party = yes
+					add_to_variable = { party_pop_array^6 = -0.75 }
+					recalculate_party = yes
+				}
+				if = {
+					limit = { has_country_flag = sov_zug_econ }
+					clr_country_flag = sov_putin_econ
+					clr_country_flag = sov_zir_econ
+				}
+
+				if = {
+					limit = { NOT = { is_in_array = { ruling_party = 4 } } }
+					set_temp_variable = { rul_party_temp = 4 }
+					set_temp_variable = { enable_elections = 0 }
+					change_ruling_party_effect = yes
+				}
+
+				set_temp_variable = { party_index = 4 }
+				set_temp_variable = { party_popularity_increase = 0.10 }
+				set_temp_variable = { temp_outlook_increase = 0.10 }
+				add_relative_party_popularity = yes
+			}
+
+			custom_effect_tooltip = SOV_zyuganov_tt
+			hidden_effect = { add_dynamic_modifier = { modifier = SOV_revived_politburo_modifier } }
+			add_to_variable = { SOV_revived_politburo_communism_support = 0.05 }
+			add_to_variable = { SOV_revived_politburo_drift_defence_factor = 0.10 }
+		}
+		ai_will_do = {
+			base = 155
+			modifier = {
+				has_global_flag = SOV_THE_RED_MENACE_PATH
+				add = 50
+			}
+		}
 
 	focus = {
 		id = SOV_mobilize_the_masses
