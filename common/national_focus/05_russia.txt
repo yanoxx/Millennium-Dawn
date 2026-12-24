@@ -12767,7 +12767,7 @@ focus_tree = {
 	}
 	
     focus = {
-		id = SOV_no_opium_for_people
+		id = SOV_marxist_prpaganda
 		icon = blr_marks_school
 		x = 0
 		y = 1
@@ -12779,8 +12779,12 @@ focus_tree = {
 			FOCUS_FILTER_POLITICAL
 		}
 		completion_reward = {
-			log = "[GetDateText]: [Root.GetName]: Focus SOV_no_opium_for_people"
-                        add_political_power = 100
+			log = "[GetDateText]: [Root.GetName]: Focus SOV_marxist_prpaganda"
+               add_political_power = 100  
+		  	add_timed_idea = {
+				idea = SPR_marxist_reeducation_idea
+				days = 730
+			}
                         if = {
 				limit = {
 					has_idea = orthodox_christian
@@ -12809,51 +12813,22 @@ focus_tree = {
 					add_idea = intelligence_community
 				}
 			}
-                        add_popularity = {
+            add_popularity = {
 				ideology = communism
 				popularity = 0.1
-			
-		        }
-		}
-	} 
-	
-        focus = {
-		id = SOV_code_of_communism
-		icon = Russian_civil_war
-		cost = 10
-		search_filters = { FOCUS_FILTER_POLITICAL }
-		prerequisite = {
-			focus = SOV_no_opium_for_people
-		}
-		x = 0
-		y = 1
-                relative_position_id = SOV_no_opium_for_people
-		ai_will_do = {
-			base = 1
-			modifier = {
-				has_global_flag = ARM_COMMIES_PATH
-				add = 50
-			}
-		}
-		available = {
-			OR = {
-				emerging_communist_state_are_in_power = yes
-				neutrality_neutral_communism_are_in_power = yes
-			}
-		}
-		completion_reward = {
-			log = "[GetDateText]: [Root.GetName]: Focus SOV_code_of_communism"
 			swap_ideas = {
 				remove_idea = ARM_state_ateism
 				add_idea = ARM_kom_code
 			}
 		
 			set_temp_Variable = { temp_opinion = 10 }
-			change_communist_cadres_opinion = yes 
-			}
+			change_communist_cadres_opinion = yes
+			
+		        }
 		}
+	} 
 		
-	    focus = {
+	focus = {
 		id = SOV_kgb_back
 		icon = ukr_kgb_bad
 		x = 0
@@ -12927,6 +12902,8 @@ focus_tree = {
 			add_to_variable = { SOV_revived_politburo_communism_support = 0.05 }
 			add_to_variable = { SOV_revived_politburo_drift_defence_factor = 0.10 }
 		}
+		set_temp_Variable = { temp_opinion = 10 }
+			change_intelligence_community_opinion = yes
 		ai_will_do = {
 			base = 155
 			modifier = {
