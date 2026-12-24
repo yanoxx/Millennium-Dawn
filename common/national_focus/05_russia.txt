@@ -13340,8 +13340,8 @@ focus_tree = {
 		id = SOV_civilian_industrial_councils
 		icon = communist_factories
 
-		x = -4
-		y = 5
+		x = -3
+		y = 4
 		relative_position_id = SOV_mobilize_the_masses
 
 		cost = 7
@@ -13360,6 +13360,13 @@ focus_tree = {
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus SOV_civilian_industrial_councils"
+			if = {
+				limit = { has_idea = fossil_fuel_industry }
+				swap_ideas = {
+					remove_idea = fossil_fuel_industry
+					add_idea = industrial_conglomerates
+				}
+			}
 			one_random_industrial_complex = yes
 			custom_effect_tooltip = { localization_key = modifies_dynamic_modifier_tt MODIFIER = SOV_revived_politburo_modifier }
 			add_to_variable = { SOV_revived_politburo_construction_speed = 0.05 tooltip = production_speed_buildings_factor_tt }
@@ -13435,7 +13442,7 @@ focus_tree = {
 
 		cost = 7
 
-		prerequisite = { focus = SOV_civilian_industrial_councils }
+		prerequisite = { focus = SOV_first_two_year_plan }
 
 		search_filters = { FOCUS_FILTER_RUSSIA_CPRF FOCUS_FILTER_INDUSTRY }
 
@@ -13902,6 +13909,13 @@ focus_tree = {
 			log = "[GetDateText]: [Root.GetName]: Focus SOV_reestablish_the_military_industrial_complex"
 			custom_effect_tooltip = { localization_key = modifies_dynamic_modifier_tt MODIFIER = SOV_revived_politburo_modifier }
 			add_to_variable = { SOV_revived_politburo_military_construction_speed = 0.07 tooltip = production_speed_arms_factory_factor_tt }
+			if = {
+				limit = { has_idea = fossil_fuel_industry }
+				swap_ideas = {
+					remove_idea = fossil_fuel_industry
+					add_idea = defense_industry
+				}
+			}
 			if = {
 				limit = { NOT = { has_country_flag = SOV_wagner_parties } }
 				set_temp_variable = { party_index = 22 }
