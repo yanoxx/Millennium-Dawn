@@ -13346,7 +13346,7 @@ focus_tree = {
 
 		cost = 7
 
-		prerequisite = { focus = SOV_first_two_year_plan }
+		prerequisite = { focus = SOV_mobilize_the_masses }
 
 		search_filters = { FOCUS_FILTER_RUSSIA_CPRF FOCUS_FILTER_INDUSTRY }
 
