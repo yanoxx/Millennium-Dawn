@@ -13615,7 +13615,7 @@ focus_tree = {
 
 		cost = 3
 
-		prerequisite = { focus = SOV_soviet_academy_of_sciences }
+		prerequisite = { focus = SOV_first_two_year_plan }
 
 		search_filters = { FOCUS_FILTER_RUSSIA_CPRF }
 
