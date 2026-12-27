@@ -13158,13 +13158,13 @@ focus_tree = {
 		id = SOV_civilian_industrial_councils
 		icon = communist_factories
 
-		x = -3
-		y = 4
-		relative_position_id = SOV_mobilize_the_masses
+		x = -1
+		y = 1
+		relative_position_id = SOV_nationalize_foreign_bussiness
 
 		cost = 7
 
-		prerequisite = { focus = SOV_mobilize_the_masses }
+		prerequisite = { focus = SOV_nationalize_foreign_bussiness }
 		mutually_exclusive = { focus = SOV_reestablish_the_military_industrial_complex }
 
 		search_filters = { FOCUS_FILTER_RUSSIA_CPRF FOCUS_FILTER_INDUSTRY }
@@ -14299,7 +14299,7 @@ focus_tree = {
 		icon = communism6
 
 		x = 2
-		y = 2
+		y = 1
 		relative_position_id = SOV_zyuganov
 
 		cost = 3
@@ -14374,7 +14374,7 @@ focus_tree = {
 		icon = ussr
 
 		x = 6
-		y = 2
+		y = 1
 		relative_position_id = SOV_zyuganov
 
 		cost = 3
