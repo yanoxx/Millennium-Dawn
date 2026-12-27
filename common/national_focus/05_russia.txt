@@ -12772,9 +12772,9 @@ focus_tree = {
 		x = 0
 		y = 1
 		cost = 10
-		relative_position_id = SOV_restalinisation
+		relative_position_id = SOV_restalinization
 		ai_will_do = { factor = 15 }
-                prerequisite = { focus = SOV_restalinisation }
+                prerequisite = { focus = SOV_restalinization }
 		search_filters = {
 			FOCUS_FILTER_POLITICAL
 		}
@@ -12833,7 +12833,7 @@ focus_tree = {
 		icon = ukr_kgb_bad
 		x = 0
 		y = 1
-		relative_position_id = SOV_zyuganov_constitution
+		relative_position_id = SOV_marxist_propaganda
 		cost = 2
 		available = {
 			OR = {
@@ -12841,7 +12841,7 @@ focus_tree = {
 				neutrality_neutral_communism_are_in_power = yes
 			}
 		}
-		prerequisite = { focus = SOV_zyuganov_constitution }
+		prerequisite = { focus = SOV_marxist_propaganda }
 		search_filters = { FOCUS_FILTER_RUSSIA_CPRF }
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus SOV_kgb_back"
