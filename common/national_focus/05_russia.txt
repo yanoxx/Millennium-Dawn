@@ -12779,7 +12779,7 @@ focus_tree = {
 			FOCUS_FILTER_POLITICAL
 		}
 		completion_reward = {
-			log = "[GetDateText]: [Root.GetName]: Focus SOV_marxist_prpaganda"
+			log = "[GetDateText]: [Root.GetName]: Focus SOV_marxist_propaganda"
                add_political_power = 100  
 		  	add_timed_idea = {
 				idea = SPR_marxist_reeducation_idea
