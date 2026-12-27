@@ -13160,11 +13160,11 @@ focus_tree = {
 
 		x = -1
 		y = 1
-		relative_position_id = SOV_nationalize_foreign_bussiness
+		relative_position_id = SOV_nationalize_foreign_business
 
 		cost = 7
 
-		prerequisite = { focus = SOV_nationalize_foreign_bussiness }
+		prerequisite = { focus = SOV_nationalize_foreign_business }
 		mutually_exclusive = { focus = SOV_reestablish_the_military_industrial_complex }
 
 		search_filters = { FOCUS_FILTER_RUSSIA_CPRF FOCUS_FILTER_INDUSTRY }
