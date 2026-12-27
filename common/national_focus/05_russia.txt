@@ -12858,7 +12858,6 @@ focus_tree = {
 				tooltip_side = SOV_west_east_bop_right_side
 			}
                         if = { limit = { has_dlc = "La Resistance" }
-				if = { limit = { has_intelligence_agency = no }
 					create_intelligence_agency = {
 						name = "Komitet Gossoudarstvennoï Bezopasnosti (KGB)"
 						icon = GFX_intelligence_agency_logo_kgb
