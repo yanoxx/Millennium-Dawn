@@ -12767,7 +12767,7 @@ focus_tree = {
 	}
 	
     focus = {
-		id = SOV_marxist_prpaganda
+		id = SOV_marxist_propaganda
 		icon = blr_marks_school
 		x = 0
 		y = 1
