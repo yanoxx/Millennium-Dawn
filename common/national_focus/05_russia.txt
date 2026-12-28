@@ -12767,9 +12767,9 @@ focus_tree = {
 	}
 	
     focus = {
-		id = SOV_atheism
+		id = SOV_stakhanovism
 		icon = blr_state_atheism
-		x = 0
+		x = -1
 		y = 1
 		cost = 10
 		relative_position_id = SOV_restalinization
@@ -12779,7 +12779,7 @@ focus_tree = {
 			FOCUS_FILTER_POLITICAL
 		}
 		completion_reward = {
-			log = "[GetDateText]: [Root.GetName]: Focus SOV_atheism"
+			log = "[GetDateText]: [Root.GetName]: Focus SOV_stakhanovism"
                add_political_power = 100  
 		  	add_timed_idea = {
 				idea = SPR_marxist_reeducation_idea
@@ -12813,18 +12813,18 @@ focus_tree = {
 					add_idea = intelligence_community
 				}
 			}
-            add_popularity = {
-				ideology = communism
-				popularity = 0.1
 			swap_ideas = {
 				remove_idea = ARM_state_ateism
 				add_idea = ARM_kom_code
 			}
-		
+			set_temp_variable = { party_index = 4 }
+			set_temp_variable = { party_popularity_increase = 0.05 }
 			set_temp_Variable = { temp_opinion = 10 }
 			change_communist_cadres_opinion = yes
+		    add_manpower = 5000
+			add_to_variable = production_speed_buildings_factor = 0.10
+			add_to_variable = production_factory_efficiency_gain_factor = 0.10
 			
-		        }
 		}
 	} 
 	
